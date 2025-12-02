@@ -63,8 +63,11 @@
         <label>Porcentagem (%):</label>
         <input id="percentual" type="number" placeholder="Ex: 5">
 
-        <label>Valor base:</label>
+        <label>Valor base (por unidade):</label>
         <input id="valor" type="number" placeholder="Ex: 200">
+
+        <label>Quantidade:</label>
+        <input id="quantidade" type="number" placeholder="Ex: 10">
 
         <button onclick="calcular()">Calcular</button>
 
@@ -75,18 +78,22 @@
         function calcular() {
             let p = parseFloat(document.getElementById("percentual").value);
             let v = parseFloat(document.getElementById("valor").value);
+            let q = parseFloat(document.getElementById("quantidade").value);
 
-            if (isNaN(p) || isNaN(v)) {
+            if (isNaN(p) || isNaN(v) || isNaN(q)) {
                 document.getElementById("resultado").innerHTML = "Digite valores válidos!";
                 return;
             }
 
             let porcento = (p / 100) * v;
-            let final = v + porcento;
+            let valorFinal = v + porcento;
+            let total = valorFinal * q;
 
             document.getElementById("resultado").innerHTML =
                 `${p}% de ${v} é <strong>${porcento.toFixed(2)}</strong><br><br>
-                Valor final com acréscimo: <strong>${final.toFixed(2)}</strong>`;
+                Valor unitário com acréscimo: <strong>${valorFinal.toFixed(2)}</strong><br><br>
+                Quantidade: <strong>${q}</strong><br><br>
+                Valor total: <strong>${total.toFixed(2)}</strong>`;
         }
     </script>
 </body>
