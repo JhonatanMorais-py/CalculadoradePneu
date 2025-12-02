@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Porcentagem</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Calculadora de Porcentagem</h2>
+
+        <label>Porcentagem (%):</label>
+        <input id="percentual" type="number" placeholder="Ex: 5">
+
+        <label>Valor base:</label>
+        <input id="valor" type="number" placeholder="Ex: 200">
+
+        <button onclick="calcular()">Calcular</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            let p = parseFloat(document.getElementById("percentual").value);
+            let v = parseFloat(document.getElementById("valor").value);
+
+            if (isNaN(p) || isNaN(v)) {
+                document.getElementById("resultado").innerHTML = "Digite valores válidos!";
+                return;
+            }
+
+            let porcento = (p / 100) * v;
+            let final = v + porcento;
+
+            document.getElementById("resultado").innerHTML =
+                `${p}% de ${v} é <strong>${porcento.toFixed(2)}</strong><br><br>
+                Valor final com acréscimo: <strong>${final.toFixed(2)}</strong>`;
+        }
+    </script>
+</body>
+</html>
